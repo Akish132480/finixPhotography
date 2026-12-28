@@ -1,0 +1,6 @@
+{
+  "name": "Finix Photography",
+  "description": "Cinematic event shoots, candid photography, portraits, and bespoke custom photo prints by Finix Photography — led by Akish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

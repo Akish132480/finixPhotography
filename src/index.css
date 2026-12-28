@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0b0b0d;
+  --color-charcoal: #141418;
+  --color-surface: #18181d;
+  --color-champagne: #d4af37;
+  --color-champagne-soft: #e5c967;
+  --color-alabaster: #f5f5f7;
+  --color-stone-muted: #a6a29a;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0b0b0d;
+  --bg-charcoal: #141418;
+  --text-alabaster: #f5f5f7;
+  --text-muted: #a6a29a;
+  --accent-gold: #d4af37;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-alabaster);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-alabaster);
+    overflow-x: clip;
+  }
+}
+
+/* Signature Cinematic Keyframes */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.6%, 0.4%, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes goldSweep {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.text-gold-sweep {
+  background: linear-gradient(
+    110deg,
+    #f5f5f7 15%,
+    #f5f5f7 38%,
+    #d4af37 49%,
+    #f7e29a 52%,
+    #d4af37 56%,
+    #f5f5f7 68%,
+    #f5f5f7 90%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSweep 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(20, 20, 24, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(11, 11, 13, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+/* Subtle editorial hover underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #d4af37;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Custom Cursor suppression on desktop fine pointers only when enabled */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
+    cursor: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-marquee,
+  .text-gold-sweep {
+    animation: none !important;
+  }
+  .text-gold-sweep {
+    color: #f5f5f7;
+    background: none;
+  }
+}
+
+/* Date input dark calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(0.35) saturate(2.5) hue-rotate(8deg);
+  cursor: pointer;
+}
