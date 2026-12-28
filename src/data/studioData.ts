@@ -95,7 +95,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'monochrome-frame',
     title: 'Silver Echoes',
     category: 'Candid',
-    image: '/src/assets/images/finix_hero_event_1798432920083.jpg',
+    image: '/src/assets/images/DO6A8908.jpg',
     aspectClass: 'aspect-[4/3]',
     objectPosition: '52% 45%',
     filterClass: 'grayscale contrast-125 brightness-95',
@@ -153,7 +153,7 @@ export const PRINT_SERVICES: PrintService[] = [
     finishLine: 'Velvet Suede · Hidden Zip · Soft Core',
     sizes: '12×12 · 16×16 · Custom Heart & Square',
     mockupType: 'pillow',
-    image: '/src/assets/images/finix_hero_event_1798432920083.jpg',
+    image: '/src/assets/images/BIB09008.JPG.jpeg',
   },
   {
     id: 'acrylic-prints',
